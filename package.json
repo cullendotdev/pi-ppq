@@ -1,0 +1,37 @@
+{
+  "name": "pi-ppq",
+  "version": "0.1.0",
+  "description": "PayPerQ model provider for pi — access 50+ LLMs with per-token billing and smart routing models (auto, autoclaw).",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-ppq",
+    "pi",
+    "payperq",
+    "ppq",
+    "provider",
+    "llm",
+    "models",
+    "routing",
+    "autoclaw",
+    "openai-compatible"
+  ],
+  "license": "MIT",
+  "author": "Cullen Botha <mail@cullen.dev>",
+  "files": [
+    "index.ts",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cullendotdev/pi-ppq.git"
+  },
+  "bugs": "https://github.com/cullendotdev/pi-ppq/issues",
+  "homepage": "https://github.com/cullendotdev/pi-ppq"
+}
