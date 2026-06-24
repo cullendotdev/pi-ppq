@@ -8,21 +8,23 @@ Also includes PayPerQ's **smart routing models** (`auto`, `autoclaw/auto`, `auto
 
 **1. Get an API key** from your [PayPerQ dashboard](https://ppq.ai/api-docs) (it starts with `sk-`).
 
-**2. Set the environment variable:**
+**2. Authenticate in pi** using the `/login` command:
 
-```bash
-export PPQ_API_KEY="sk-..."
+```
+/login
 ```
 
-**3. Reload pi** (or restart it). If pi is already running, type `/reload`.
+Select **PayPerQ** from the provider list, then paste your API key when prompted. pi stores it securely and uses it for all subsequent requests.
 
-**4. Pick a model** with `/model` — look for entries prefixed `ppq/`:
+**3. Pick a model** with `/model` — look for entries prefixed `ppq/`:
 
 ```
 /model ppq/claude-sonnet-4.6
 /model ppq/auto
 /model ppq/autoclaw/eco
 ```
+
+> **Alternative:** You can also set the `PPQ_API_KEY` environment variable instead of using `/login`. See [Configuration](#configuration) for details.
 
 ## Available Models
 
@@ -62,13 +64,23 @@ Optimized for OpenClaw and coding agents. Available in three profiles:
 
 ## Configuration
 
-### Environment Variable
+### Authentication
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `PPQ_API_KEY` | Yes | Your PayPerQ API key (starts with `sk-`) |
+**Primary method — `/login`:**
 
-The extension uses pi's built-in `$ENV_VAR` interpolation — the key is resolved from the environment at request time, not at startup.
+```
+/login
+```
+
+Select **PayPerQ** from the list and enter your API key. pi saves it to its credential store and uses it automatically.
+
+**Alternative — environment variable:**
+
+```bash
+export PPQ_API_KEY="sk-..."
+```
+
+When both are set, the environment variable takes precedence. This is useful for CI/CD pipelines or containerized environments where interactive login isn't practical.
 
 ### Model Updates
 
@@ -82,11 +94,7 @@ The models endpoint was unreachable during startup. Check your network connectio
 
 ### "No API key available"
 
-The `PPQ_API_KEY` environment variable isn't set or is empty. Verify with:
-
-```bash
-echo $PPQ_API_KEY
-```
+No API key has been configured. Run `/login` and select **PayPerQ** to enter your key, or set the `PPQ_API_KEY` environment variable.
 
 ### "Unknown model" or 404 errors from the API
 

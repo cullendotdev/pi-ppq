@@ -1,6 +1,6 @@
 {
   "name": "pi-ppq",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "PayPerQ model provider for pi — access 50+ LLMs with per-token billing and smart routing models (auto, autoclaw).",
   "keywords": [
     "pi-package",
